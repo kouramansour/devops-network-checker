@@ -1,18 +1,17 @@
+import json
 import socket
 import time
 
-cibles = [
-    ("Cloudflare DNS", "1.1.1.1", 443),
-    ("Google DNS", "8.8.8.8", 443),
-    ("GitHub SSH", "github.com", 22),
-]
+with open("cibles.json", "r", encoding="utf-8") as f:
+    cibles = json.load(f)
 
-print("--- Contrôle de connectivité réseau ---")
-for nom, hote, port in cibles:
+print("--- Contrôle de connectivité réseau (via cibles.json) ---")
+for cible in cibles:
+    nom, hote, port = cible["nom"], cible["hote"], cible["port"]
     debut = time.time()
     try:
-        with socket.create_connection((hote, port), timeout=3):
+        with socket.create_connection((hote, port), timeout=2):
             latence = round((time.time() - debut) * 1000, 2)
             print(f"[OK] {nom} ({hote}:{port}) -> {latence} ms")
-    except Exception as e:
-        print(f"[KO] {nom} ({hote}:{port}) -> Erreur : {e}")
+    except Exception:
+        print(f"[KO] {nom} ({hote}:{port}) -> Injoignable ou timeout")

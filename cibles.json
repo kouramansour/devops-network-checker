@@ -1,0 +1,6 @@
+[
+  {"nom": "Cloudflare DNS", "hote": "1.1.1.1", "port": 443},
+  {"nom": "Google DNS", "hote": "8.8.8.8", "port": 443},
+  {"nom": "GitHub SSH", "hote": "github.com", "port": 22},
+  {"nom": "Test Port Ferme", "hote": "127.0.0.1", "port": 9999}
+]
