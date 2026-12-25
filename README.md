@@ -1,6 +1,6 @@
 # DevOps Network Checker
 
-![CI Status](https://github.com)
+[![CI - Test et Build Docker](https://github.com/kouramansour/devops-network-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/kouramansour/devops-network-checker/actions/workflows/ci.yml)
 
 Outil léger en Python permettant de contrôler automatiquement la disponibilité TCP et la latence d'équipements ou de services réseau à partir d'une configuration externalisée.
 
