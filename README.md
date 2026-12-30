@@ -1,30 +1,31 @@
 # DevOps Network Checker
 
-[![CI - Test et Build Docker](https://github.com/kouramansour/devops-network-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/kouramansour/devops-network-checker/actions/workflows/ci.yml)
+[![CI - Test et Build Docker](https://github.com)](https://github.com)
 
 Outil léger en Python permettant de contrôler automatiquement la disponibilité TCP et la latence d'équipements ou de services réseau à partir d'une configuration externalisée.
 
-## Fonctionnalités
-- Vérification de connectivité TCP multi-cibles avec mesure de latence en millisecondes
-- Séparation du code et des données via un fichier de configuration `cibles.json`
-- Exécution portable via conteneur Docker (`python:3.12-alpine`)
-- Intégration continue automatisée avec GitHub Actions
+## Architecture & Fonctionnalités
+- **Sonde Python (`check_reseau.py`) :** Vérification de connectivité TCP multi-cibles avec mesure de latence en millisecondes et configuration JSON externalisée (`cibles.json`).
+- **Conteneurisation sécurisée (`Dockerfile`) :** Image légère `python:3.12-alpine` exécutée avec un utilisateur dédié sans privilèges (`appuser`).
+- **Intégration continue (`.github/workflows/ci.yml`) :** Tests automatisés et validation du build Docker via GitHub Actions à chaque commit.
+- **Orchestration Kubernetes (`kubernetes/cronjob.yaml`) :** Déploiement sous forme de `CronJob` planifié avec contraintes de sécurité (`runAsNonRoot`) et limites de ressources CPU/RAM.
 
 ## Utilisation rapide
 
-### Avec Docker (Recommandé)
+### Déploiement sur Kubernetes (k3s / K8s)
 ```bash
-docker build -t devops-network-checker:1.0 .
-docker run --rm devops-network-checker:1.0
+kubectl apply -f kubernetes/cronjob.yaml
 ```
 
-### En local avec Python
+### Exécution locale avec Docker
 ```bash
-python3 check_reseau.py
+docker build -t devops-network-checker:1.1 .
+docker run --rm devops-network-checker:1.1
 ```
 
 ## Feuille de route du projet
 - [x] Script Python de contrôle réseau + configuration JSON
-- [x] Conteneurisation avec Docker (`Dockerfile`)
+- [x] Conteneurisation sécurisée avec Docker (`Dockerfile` non-root)
 - [x] Automatisation des tests et du build via pipeline CI/CD (GitHub Actions)
-- [ ] Déploiement et supervision (Prometheus / Grafana)
+- [x] Orchestration et exécution planifiée sur Kubernetes (`CronJob`)
+- [ ] Automatisation du déploiement (Ansible / Terraform) et observabilité (Prometheus / Grafana)
