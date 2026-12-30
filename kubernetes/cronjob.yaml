@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: devops-network-checker
+  labels:
+    app: network-checker
+spec:
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+          containers:
+          - name: network-checker
+            image: devops-network-checker:1.1
+            imagePullPolicy: IfNotPresent
+            resources:
+              limits:
+                memory: "64Mi"
+                cpu: "250m"
+              requests:
+                memory: "32Mi"
+                cpu: "100m"
+          restartPolicy: OnFailure
