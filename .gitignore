@@ -1,0 +1,15 @@
+# Bloquer les secrets, clés et variables d'environnement
+.env
+*.env
+*.pem
+*.key
+*secret*
+*password*
+*credentials*
+
+# Bloquer les fichiers d'état Terraform et caches Python
+*.tfstate
+*.tfstate.*
+.terraform/
+__pycache__/
+*.pyc
