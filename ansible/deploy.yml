@@ -1,0 +1,30 @@
+---
+- name: Déploiement automatisé de DevOps Network Checker
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: S'assurer que le service Docker est démarré
+      service:
+        name: docker
+        state: started
+
+    - name: Ajuster les permissions du socket Docker pour le labo
+      file:
+        path: /var/run/docker.sock
+        mode: '0666'
+
+    - name: Construire l'image Docker v1.1 de la sonde réseau
+      command: docker build -t devops-network-checker:1.1 ..
+      args:
+        chdir: "{{ playbook_dir }}"
+
+    - name: Déployer le CronJob sur Kubernetes (k3s)
+      command: kubectl apply -f ../kubernetes/cronjob.yaml
+      args:
+        chdir: "{{ playbook_dir }}"
+      register: k8s_output
+
+    - name: Afficher le résultat du déploiement Kubernetes
+      debug:
+        var: k8s_output.stdout
