@@ -5,6 +5,7 @@
 Outil léger en Python permettant de contrôler automatiquement la disponibilité TCP et la latence d'équipements ou de services réseau à partir d'une configuration externalisée.
 
 ## Architecture & Fonctionnalités
+## Aperçu de la supervision (Grafana) <img width="1079" height="807" alt="image" src="https://github.com/user-attachments/assets/7683b8f1-0983-45ac-9002-ae28d2b9369e" />
 - **Sonde Python (`check_reseau.py`) :** Vérification de connectivité TCP multi-cibles avec mesure de latence en millisecondes et configuration JSON externalisée (`cibles.json`).
 - **Conteneurisation sécurisée (`Dockerfile`) :** Image légère `python:3.12-alpine` exécutée avec un utilisateur dédié sans privilèges (`appuser`).
 - **Intégration continue (`.github/workflows/ci.yml`) :** Tests automatisés et validation du build Docker via GitHub Actions à chaque commit.
