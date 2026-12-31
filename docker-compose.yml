@@ -1,0 +1,28 @@
+services:
+  network-exporter:
+    image: python:3.12-alpine
+    working_dir: /app
+    volumes:
+      - ./exporter.py:/app/exporter.py:ro
+      - ./cibles.json:/app/cibles.json:ro
+    command: ["python", "exporter.py"]
+    ports:
+      - "8000:8000"
+    mem_limit: 64m
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    mem_limit: 256m
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    ports:
+      - "3000:3000"
+    mem_limit: 256m
