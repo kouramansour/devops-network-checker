@@ -28,4 +28,4 @@ docker run --rm devops-network-checker:1.1
 - [x] Conteneurisation sécurisée avec Docker (`Dockerfile` non-root)
 - [x] Automatisation des tests et du build via pipeline CI/CD (GitHub Actions)
 - [x] Orchestration et exécution planifiée sur Kubernetes (`CronJob`)
-- [ ] Automatisation du déploiement (Ansible / Terraform) et observabilité (Prometheus / Grafana)
+- [x] Automatisation du déploiement (Ansible / Terraform) et observabilité (Prometheus / Grafana)
